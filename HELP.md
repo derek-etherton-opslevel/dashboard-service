@@ -1,48 +1,184 @@
-# Rails Tutorial Help
+# Getting Help
 
-This is the Help page for the [*Ruby on Rails Tutorial*](https://www.railstutorial.org/) (7th Edition) by [Michael Hartl](https://www.michaelhartl.com/).
+This document provides guidance on troubleshooting common issues with the Dashboard Service application.
 
-See also the [6th edition Help page](https://github.com/learnenough/sample_app_6th_ed/blob/main/HELP.md).
+## General Troubleshooting
 
-## General suggestions
+If you encounter issues while developing or running the application, try the following steps:
 
-Web development is a tricky business, and despite our collective best efforts it’s likely that you’ll run into trouble at some point. If you do, I suggest comparing your code to the [reference implementation of the sample app](https://github.com/learnenough/rails_tutorial_sample_app_7th_ed) to track down any discrepancies. You can also post your question at [Stack Overflow](https://stackoverflow.com/), but I suggest you do so after trying all the debugging tips listed below.
+### Common Solutions
 
-## Debugging tips
+1. **Server Issues**
+   - Stop the Rails web server (Ctrl-C) and restart it
+   - Stop Spring using `bin/spring stop` and restart the server
+   - Check if another process is using port 3000
 
-While it’s impossible to anticipate every potential problem, here are
-some debugging tips that might help:
+2. **Database Issues**
+   - Ensure migrations are up to date: `rails db:migrate`
+   - Try resetting the database: `rails db:reset` (WARNING: This deletes all data)
+   - Check database status: `rails db:migrate:status`
 
-- Have you compared your code to the [reference implementation of the sample app](https://github.com/mhartl/rails_tutorial_sample_app_7th_ed)?
-- Are you using the [exact gem versions](https://gemfiles-7th-ed.railstutorial.org) (including Rails) used in the
-  tutorial?
-- Did you try Googling the error message?
-- Did you stop the Rails web server (with Ctrl-C) and restart?
-- Did you try stopping Spring using `bin/spring stop`?
-- Did you copy-and-paste from the book’s code? (Experience shows that typing in code, while a better learning technique in general, is error-prone, so when in doubt be sure to copy all code exactly.)
-- Did you try Googling the error message?
-- Did you re-run `bundle install`?
-- Did you try running `bundle update`?
-- Did you examine the Heroku logs using `heroku logs` or `heroku logs --tail`?
-- Did you make sure the `sqlite3` gem is listed only in the `development` and `test` environments in the `Gemfile`?
-- Did you look for the answer at Stack Overflow?
-- Did you try Googling the error message?
+3. **Dependency Issues**
+   - Re-run `bundle install` to ensure all gems are installed
+   - Try `bundle update` if version conflicts occur
+   - Delete `Gemfile.lock` and run `bundle install` if all else fails
 
-If your problem is of a general nature, such as having issues installing
-Rails or configuring your system, I suggest posting to [Stack
-Overflow](https://stackoverflow.com/). This will allow other
-people running into your issue (and not just those following the Rails
-Tutorial) to benefit from the discussion. For issues
-deploying to [Heroku](https://heroku.com/), please contact [Heroku
-technical support](https://support.heroku.com/).
+4. **Asset Issues**
+   - Clear the asset cache: `rails assets:clobber`
+   - Precompile assets: `rails assets:precompile`
+   - Check browser console for JavaScript errors
 
-When asking your question on any mailing list or forum, be sure to
-include as much relevant information as possible. To maximize your chances
-of a helpful reply, I especially recommend the article [How To Ask Questions The Smart
-Way](http://www.catb.org/esr/faqs/smart-questions.html) by [Eric
-Raymond](http://www.catb.org/esr/).
+5. **Test Failures**
+   - Ensure test database is set up: `rails db:test:prepare`
+   - Run a specific test to isolate the issue
+   - Check test logs in `log/test.log`
 
-## Error reports
+## Debugging Tips
 
-Suspected errors, typos, and bugs can be emailed to <michael@learnenough.com>. All such reports are gratefully received, but please double-check with the [online version of the tutorial](https://www.railstutorial.org/book) and the [reference implementation](https://github.com/learnenough/rails_tutorial_sample_app_7th_ed) before submitting.
+- **Check the logs**: Development logs are in `log/development.log`
+- **Use the Rails console**: `rails console` to test code interactively
+- **Enable debugging**: Use the `debug` gem to set breakpoints
+- **Check error messages carefully**: They often point to the exact issue
+- **Google the error**: Many Rails errors are well-documented online
+- **Use Stack Overflow**: Search for similar issues or ask a new question
 
+## Development Environment Setup
+
+### Ruby Version Issues
+
+Ensure you're using Ruby 3.1.2:
+```bash
+ruby -v
+# Should show: ruby 3.1.2
+```
+
+If using rbenv:
+```bash
+rbenv install 3.1.2
+rbenv local 3.1.2
+```
+
+If using rvm:
+```bash
+rvm install 3.1.2
+rvm use 3.1.2
+```
+
+### Bundler Issues
+
+Check your Bundler version:
+```bash
+bundle -v
+```
+
+If needed, install a specific version:
+```bash
+gem install bundler -v 2.3.14
+```
+
+## Production Issues
+
+### Heroku Deployment
+
+- View logs: `heroku logs --tail`
+- Check dyno status: `heroku ps`
+- Restart the application: `heroku restart`
+- Run migrations: `heroku run rails db:migrate`
+- Access Rails console: `heroku run rails console`
+
+### Environment Variables
+
+Ensure all required environment variables are set:
+```bash
+heroku config
+```
+
+Add missing variables:
+```bash
+heroku config:set VARIABLE_NAME=value
+```
+
+## Common Error Messages
+
+### "Could not find gem"
+**Solution**: Run `bundle install`
+
+### "Migrations are pending"
+**Solution**: Run `rails db:migrate`
+
+### "PG::ConnectionBad" (PostgreSQL)
+**Solution**: Check DATABASE_URL and ensure PostgreSQL is running
+
+### "ExecJS::ProgramError"
+**Solution**: Ensure Node.js is installed and JavaScript runtime is available
+
+### "ActiveRecord::RecordNotFound"
+**Solution**: Verify the record exists in the database or handle the error in code
+
+## Getting Additional Help
+
+### Resources
+
+- **Rails Guides**: https://guides.rubyonrails.org/
+- **Rails API Documentation**: https://api.rubyonrails.org/
+- **Stack Overflow**: Tag your questions with `ruby-on-rails`
+- **Ruby Forums**: https://www.ruby-forum.com/
+
+### Reporting Bugs
+
+If you believe you've found a bug in the application:
+
+1. Check if the issue already exists in the issue tracker
+2. Provide a clear description of the problem
+3. Include steps to reproduce the issue
+4. Share relevant error messages and logs
+5. Specify your environment (OS, Ruby version, Rails version)
+
+### Contributing
+
+Before submitting issues or pull requests:
+
+1. Read the CONTRIBUTING.md file (if available)
+2. Ensure your code follows the project's style guidelines
+3. Write tests for new features
+4. Update documentation as needed
+
+## Best Practices
+
+- **Use version control**: Commit your changes frequently
+- **Write tests**: Test-driven development helps prevent bugs
+- **Keep dependencies updated**: Regularly update gems for security
+- **Follow Rails conventions**: Stick to Rails best practices
+- **Document your changes**: Write clear commit messages
+
+## Emergency Procedures
+
+### Rolling Back a Migration
+
+```bash
+rails db:rollback
+```
+
+### Restoring from Backup (Production)
+
+```bash
+heroku pg:backups:restore <backup-url> DATABASE_URL
+```
+
+### Force Restart (Heroku)
+
+```bash
+heroku restart --app your-app-name
+```
+
+## Support Channels
+
+For project-specific questions:
+- Open an issue in the repository
+- Contact the development team
+- Check the project documentation
+
+For general Rails questions:
+- Rails community forums
+- Stack Overflow
+- Ruby Discord/Slack communities

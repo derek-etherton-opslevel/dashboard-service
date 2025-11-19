@@ -1,144 +1,220 @@
-# Ruby on Rails Tutorial sample application
+# Dashboard Service
 
-This is the sample application for the
-[*Ruby on Rails Tutorial:
-Learn Web Development with Rails*](https://www.railstutorial.org/)
-by [Michael Hartl](https://www.michaelhartl.com/).
+A modern social networking platform built with Ruby on Rails, featuring user authentication, microblogging, and social interactions.
 
-See also the [6th edition README](https://github.com/learnenough/sample_app_6th_ed#readme).
+## Overview
+
+Dashboard Service is a full-featured web application that enables users to:
+- Create and manage accounts with secure authentication
+- Share microposts with images
+- Follow and interact with other users
+- Manage their profile and settings
+- Reset passwords and activate accounts via email
+
+## Features
+
+- **User Authentication**: Secure signup, login, and session management
+- **Account Management**: Email activation and password reset functionality
+- **Microposts**: Share short messages with optional image attachments
+- **Social Features**: Follow/unfollow users and view activity feeds
+- **User Profiles**: Customizable profiles with follower/following statistics
+- **Admin Panel**: Administrative controls for user management
+- **Responsive Design**: Bootstrap-based UI that works on all devices
+
+## Technology Stack
+
+- **Framework**: Ruby on Rails 7.0.4
+- **Ruby Version**: 3.1.2
+- **Database**: SQLite3 (development/test), PostgreSQL (production)
+- **Authentication**: bcrypt for secure password hashing
+- **File Storage**: Active Storage with AWS S3 support
+- **Frontend**: Bootstrap, Turbo, Stimulus
+- **Testing**: Minitest with Capybara for integration tests
+
+## Prerequisites
+
+- Ruby 3.1.2
+- Bundler
+- SQLite3 (for development)
+- PostgreSQL (for production)
+- Node.js and Yarn (for asset compilation)
+
+## Getting Started
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd dashboard-service
+   ```
+
+2. **Install Ruby dependencies**
+   ```bash
+   bundle install
+   ```
+
+3. **Set up the database**
+   ```bash
+   rails db:migrate
+   rails db:seed
+   ```
+
+4. **Start the development server**
+   ```bash
+   rails server
+   ```
+
+5. **Visit the application**
+   
+   Open your browser and navigate to `http://localhost:3000`
+
+### Sample Users
+
+After seeding the database, you can log in with:
+- **Admin User**: `admin@example.com` / `password`
+- Additional sample users are generated with random data
+
+## Development
+
+### Running Tests
+
+```bash
+# Run the full test suite
+rails test
+
+# Run specific test files
+rails test test/models/user_test.rb
+
+# Run tests with Guard (auto-run on file changes)
+bundle exec guard
+```
+
+### Database Commands
+
+```bash
+# Reset the database
+rails db:reset
+
+# Roll back the last migration
+rails db:rollback
+
+# Check database status
+rails db:migrate:status
+```
+
+## Configuration
+
+### Environment Variables
+
+For production deployment, configure the following environment variables:
+
+- `DATABASE_URL`: PostgreSQL database connection string
+- `SECRET_KEY_BASE`: Rails secret key for session encryption
+- `AWS_ACCESS_KEY_ID`: AWS access key for S3 storage (optional)
+- `AWS_SECRET_ACCESS_KEY`: AWS secret key for S3 storage (optional)
+- `AWS_REGION`: AWS region for S3 bucket (optional)
+- `AWS_BUCKET`: S3 bucket name for image storage (optional)
+
+### Email Configuration
+
+Update `config/environments/production.rb` with your SMTP settings for:
+- Account activation emails
+- Password reset emails
+
+## Deployment
+
+### Heroku Deployment
+
+1. **Create a Heroku app**
+   ```bash
+   heroku create your-app-name
+   ```
+
+2. **Add PostgreSQL**
+   ```bash
+   heroku addons:create heroku-postgresql:mini
+   ```
+
+3. **Deploy the application**
+   ```bash
+   git push heroku main
+   ```
+
+4. **Run migrations**
+   ```bash
+   heroku run rails db:migrate
+   heroku run rails db:seed
+   ```
+
+5. **Open the application**
+   ```bash
+   heroku open
+   ```
+
+### Production Considerations
+
+- Configure SendGrid or another email service for transactional emails
+- Set up AWS S3 for image storage in production
+- Enable SSL/TLS for secure connections
+- Configure proper logging and monitoring
+- Set up regular database backups
+
+## API Endpoints
+
+The application provides a RESTful API structure:
+
+- `GET /` - Home page with feed
+- `GET /signup` - User registration
+- `GET /login` - User login
+- `POST /login` - Create session
+- `DELETE /logout` - Destroy session
+- `GET /users` - User index
+- `GET /users/:id` - User profile
+- `PATCH /users/:id` - Update user
+- `DELETE /users/:id` - Delete user
+- `POST /microposts` - Create micropost
+- `DELETE /microposts/:id` - Delete micropost
+- `POST /relationships` - Follow user
+- `DELETE /relationships/:id` - Unfollow user
+
+## Project Structure
+
+```
+dashboard-service/
+├── app/
+│   ├── controllers/     # Request handlers
+│   ├── models/          # Database models
+│   ├── views/           # HTML templates
+│   ├── helpers/         # View helpers
+│   ├── mailers/         # Email templates
+│   └── assets/          # CSS, JS, images
+├── config/              # Application configuration
+├── db/                  # Database migrations and seeds
+├── test/                # Test suite
+└── public/              # Static files
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Testing
+
+The application includes comprehensive test coverage:
+- **Model tests**: Validation and business logic
+- **Controller tests**: Request handling and responses
+- **Integration tests**: End-to-end user workflows
+- **System tests**: Browser-based feature testing
 
 ## License
 
-All source code in the [Ruby on Rails Tutorial](https://www.railstutorial.org/)
-is available jointly under the MIT License and the Beerware License. See
-[LICENSE.md](LICENSE.md) for details.
+See [LICENSE.md](LICENSE.md) for details.
 
-## Getting started
+## Support
 
-To get started with the app, clone the repo and then install the needed gems. You can clone the repo as follows:
-
-```
-$ git clone https://github.com/learnenough/rails_tutorial_sample_app_7th_ed 
-$ cd rails_tutorial_sample_app_7th_ed/
-```
-
-To install the gems, you will need the same versions of Ruby and Bundler used to build the sample app, which you can find using the `cat` and `tail` commands as follows:
-
-```
-$ cat .ruby-version
-<Ruby version number>
-$ tail -n1 Gemfile.lock
-   <Bundler version number>
-```
-
-Next, install the versions of `ruby` and the `bundler` gem from the above commands. The Ruby installation is system-dependent; on the cloud IDE recommended in the tutorial, it can be installed as follows:
-
-```
-$ rvm get stable
-$ rvm install <Ruby version number>
-$ rvm --default use <Ruby version number>
-```
-
-See the section [Up and running](https://www.learnenough.com/ruby-on-rails-7th-edition-tutorial#sec-up_and_running) for more details. Once Ruby is installed, the `bundler` gem can be installed using the `gem` command:
-
-```
-$ gem install bundler -v <version number>
-```
-
-Then the rest of the necessary gems can be installed with `bundle` (taking care to skip any production gems in the development environment):
-
-```
-$ bundle _<version number>_ config set --local without 'production'
-$ bundle _<version number>_ install
-```
-
-Here you should replace `<version number>` with the actual version number. For example, if `<version number>` is `2.3.14`, then the commands should look like this:
-
-```
-$ gem install bundler -v 2.3.14
-$ bundle _2.3.14_ config set --local without 'production'
-$ bundle _2.3.14_ install
-```
-
-If you run into any trouble, you can remove `Gemfile.lock` and rebundle at any time:
-
-```
-$ rm -f Gemfile.lock
-$ bundle install
-```
-
-Next, migrate the database:
-
-```
-$ rails db:migrate
-```
-
-Finally, run the test suite to verify that everything is working correctly:
-
-```
-$ rails test
-```
-
-If the test suite passes, you’ll be ready to seed the database with sample users and run the app in a local server:
-
-```
-$ rails db:seed
-$ rails server
-```
-
-Follow the instructions in [Section 1.2.2 `rails server`](https://www.railstutorial.org/book#sec-rails_server) to view the app. You can then register a new user or log in as the sample administrative user with the email `example@railstutorial.org` and password `foobar`.
-
-## Deploying
-
-To deploy the sample app to production, you’ll need a Heroku account as discussed [Section 1.4 Deploying](https://www.railstutorial.org/book/beginning#sec-deploying).
-
-The full production app includes several advanced features, including sending email with [SendGrid](https://sendgrid.com/) and storing uploaded images with [AWS S3](https://aws.amazon.com/s3/). As a result, deploying the full sample app can be rather challenging. The suggested method for testing a deployment is to use the branch for Chapter 10 (“Updating users”), which doesn’t require more advanced settings but still includes sample users.
-
-To deploy this version of the app, you’ll need to create a new Heroku application, switch to the right branch, push up the source, run the migrations, and seed the database with sample users:
-
-```
-$ heroku create
-$ git checkout updating-users
-$ git push heroku updating-users:main
-$ heroku run rails db:migrate
-$ heroku run rails db:seed
-```
-
-Visiting the URL returned by the original `heroku create` should now show you the sample app running in production. As with the local version, you can then register a new user or log in as the sample administrative user with the email `example@railstutorial.org` and password `foobar`.
-
-## Branches
-
-The reference app repository includes a separate branch for each chapter in the tutorial (Chapters 3–14). To examine the code as it appears at the end of a particular chapter (with some slight variations, such as occasional exercise answers), simply check out the corresponding branch using `git checkout`:
-
-```
-$ git checkout <branch name>
-```
-
-A full list of branch names appears as follows (preceded the number of the corresponding chapter in the book):
-
-```
- 3. static-pages
- 4. rails-flavored-ruby
- 5. filling-in-layout
- 6. modeling-users
- 7. sign-up
- 8. basic-login
- 9. advanced-login
-10. updating-users
-11. account-activation
-12. password-reset
-13. user-microposts
-14. following-users
-```
-
-For example, to check out the branch for Chapter 7, you would run this at the command line:
-
-```
-$ git checkout sign-up
-```
-
-## Help with the Rails Tutoiral
-
-Experience shows that comparing code with the reference app is often helpful for debugging errors and tracking down discrepancies. For additional assistance with any issues in the tutorial, please consult the [Rails Tutorial Help page](https://github.com/learnenough/rails_tutorial_sample_app_7th_ed/blob/main/HELP.md).
-
-Suspected errors, typos, and bugs can be emailed to <michael@learnenough.com>. All such reports are gratefully received, but please double-check with the [online version of the tutorial](https://www.railstutorial.org/book) and this reference app before submitting.
+For issues, questions, or contributions, please open an issue in the repository or contact the development team.

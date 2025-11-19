@@ -1,48 +1,81 @@
-# Rails Tutorial Help
+# Getting Help
 
-This is the Help page for the [*Ruby on Rails Tutorial*](https://www.railstutorial.org/) (7th Edition) by [Michael Hartl](https://www.michaelhartl.com/).
+## Troubleshooting
 
-See also the [6th edition Help page](https://github.com/learnenough/sample_app_6th_ed/blob/main/HELP.md).
+If you encounter issues while running the Dashboard Service, try these debugging steps:
 
-## General suggestions
+### Common Issues
 
-Web development is a tricky business, and despite our collective best efforts it’s likely that you’ll run into trouble at some point. If you do, I suggest comparing your code to the [reference implementation of the sample app](https://github.com/learnenough/rails_tutorial_sample_app_7th_ed) to track down any discrepancies. You can also post your question at [Stack Overflow](https://stackoverflow.com/), but I suggest you do so after trying all the debugging tips listed below.
+#### Installation Problems
 
-## Debugging tips
+1. **Ruby version mismatch**: Ensure you're using Ruby 3.1.2
+   ```bash
+   ruby -v
+   ```
 
-While it’s impossible to anticipate every potential problem, here are
-some debugging tips that might help:
+2. **Bundler issues**: Try reinstalling dependencies
+   ```bash
+   rm -f Gemfile.lock
+   bundle install
+   ```
 
-- Have you compared your code to the [reference implementation of the sample app](https://github.com/mhartl/rails_tutorial_sample_app_7th_ed)?
-- Are you using the [exact gem versions](https://gemfiles-7th-ed.railstutorial.org) (including Rails) used in the
-  tutorial?
-- Did you try Googling the error message?
-- Did you stop the Rails web server (with Ctrl-C) and restart?
-- Did you try stopping Spring using `bin/spring stop`?
-- Did you copy-and-paste from the book’s code? (Experience shows that typing in code, while a better learning technique in general, is error-prone, so when in doubt be sure to copy all code exactly.)
-- Did you try Googling the error message?
-- Did you re-run `bundle install`?
-- Did you try running `bundle update`?
-- Did you examine the Heroku logs using `heroku logs` or `heroku logs --tail`?
-- Did you make sure the `sqlite3` gem is listed only in the `development` and `test` environments in the `Gemfile`?
-- Did you look for the answer at Stack Overflow?
-- Did you try Googling the error message?
+3. **Database issues**: Reset the database
+   ```bash
+   rails db:reset
+   ```
 
-If your problem is of a general nature, such as having issues installing
-Rails or configuring your system, I suggest posting to [Stack
-Overflow](https://stackoverflow.com/). This will allow other
-people running into your issue (and not just those following the Rails
-Tutorial) to benefit from the discussion. For issues
-deploying to [Heroku](https://heroku.com/), please contact [Heroku
-technical support](https://support.heroku.com/).
+#### Runtime Problems
 
-When asking your question on any mailing list or forum, be sure to
-include as much relevant information as possible. To maximize your chances
-of a helpful reply, I especially recommend the article [How To Ask Questions The Smart
-Way](http://www.catb.org/esr/faqs/smart-questions.html) by [Eric
-Raymond](http://www.catb.org/esr/).
+1. **Server won't start**: Check if another process is using port 3000
+   ```bash
+   lsof -i :3000
+   ```
 
-## Error reports
+2. **Asset issues**: Precompile assets
+   ```bash
+   rails assets:precompile
+   ```
 
-Suspected errors, typos, and bugs can be emailed to <michael@learnenough.com>. All such reports are gratefully received, but please double-check with the [online version of the tutorial](https://www.railstutorial.org/book) and the [reference implementation](https://github.com/learnenough/rails_tutorial_sample_app_7th_ed) before submitting.
+3. **Test failures**: Ensure database is properly migrated
+   ```bash
+   rails db:test:prepare
+   ```
 
+### Development Tips
+
+- Stop and restart the Rails server (Ctrl-C, then `rails server`)
+- Check the Rails logs in `log/development.log`
+- Run the test suite to verify everything works: `rails test`
+- Use `rails console` to debug models and data
+
+### Getting More Help
+
+For additional support:
+
+1. Check the application logs in the `log/` directory
+2. Review error messages carefully - they often indicate the exact problem
+3. Search for error messages on [Stack Overflow](https://stackoverflow.com/)
+4. Consult the [Rails Guides](https://guides.rubyonrails.org/) for Rails-specific issues
+5. Review the Rails API documentation at [api.rubyonrails.org](https://api.rubyonrails.org/)
+
+### Reporting Issues
+
+If you believe you've found a bug in the application:
+
+1. Check if the issue already exists in the issue tracker
+2. Create a new issue with:
+   - A clear description of the problem
+   - Steps to reproduce the issue
+   - Expected vs actual behavior
+   - Your environment details (Ruby version, OS, etc.)
+   - Relevant error messages or logs
+
+### Best Practices for Asking Questions
+
+When seeking help on forums or issue trackers:
+
+1. Be specific about the problem
+2. Include relevant code snippets
+3. Share error messages in full
+4. Describe what you've already tried
+5. Provide context about your environment

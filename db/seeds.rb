@@ -1,8 +1,8 @@
 # Create a main sample user.
 User.create!(name:  "Example User",
-             email: "example@railstutorial.org",
-             password:              "foobar",
-             password_confirmation: "foobar",
+             email: "admin@dashboard-service.local",
+             password:              "password",
+             password_confirmation: "password",
              admin:     true,
              activated: true,
              activated_at: Time.zone.now)
@@ -10,7 +10,7 @@ User.create!(name:  "Example User",
 # Generate a bunch of additional users.
 99.times do |n|
   name  = Faker::Name.name
-  email = "example-#{n+1}@railstutorial.org"
+  email = "user-#{n+1}@dashboard-service.local"
   password = "password"
   User.create!(name:  name,
               email: email,

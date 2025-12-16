@@ -1,0 +1,22 @@
+---
+# OpsLevel Service Configuration
+# This file defines service metadata for integration with OpsLevel's
+# service catalog and maturity tracking system
+
+name: dashboard-service
+owner: platform-team
+lifecycle: production
+tier: tier_3
+description: A Ruby on Rails web application providing user management, microposts, and social relationship features for the dashboard platform
+tags:
+  - rails
+  - web-service
+  - user-management
+  - social-platform
+  - dashboard
+language: ruby
+aliases:
+  - sample-app
+  - dashboard-app
+  - user-dashboard
+framework: rails

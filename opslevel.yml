@@ -1,0 +1,222 @@
+# OpsLevel Service Catalog Descriptor
+# This file enables automatic service discovery, metadata declaration, 
+# and integration with OpsLevel's service maturity and compliance tracking systems.
+
+version: 1
+
+service:
+  # Service identification
+  name: dashboard-service
+  description: |
+    A Ruby on Rails dashboard service that provides user management, 
+    social features including microposts, user relationships (following/followers),
+    account activation, and password reset functionality. Built on Rails 7.0.4.
+  
+  # Service tier and criticality
+  tier: tier_3
+  # Options: tier_1 (critical), tier_2 (high), tier_3 (medium), tier_4 (low)
+  
+  # Ownership information
+  owner: platform-team
+  # Primary team responsible for this service
+  
+  # Technical stack
+  language: ruby
+  framework: rails
+  
+  # Lifecycle stage
+  lifecycle: production
+  # Options: development, staging, production, deprecated
+  
+  # Repository information
+  repository:
+    url: https://github.com/derek-etherton-opslevel/dashboard-service
+    default_branch: main
+  
+  # Documentation links
+  documentation:
+    - name: README
+      url: https://github.com/derek-etherton-opslevel/dashboard-service/blob/main/README.md
+    - name: Ruby on Rails Tutorial
+      url: https://www.railstutorial.org/
+  
+  # Service tags for categorization and filtering
+  tags:
+    - ruby
+    - rails
+    - web-application
+    - user-management
+    - social-features
+    - dashboard
+    - rest-api
+  
+  # Technical dependencies and integrations
+  dependencies:
+    databases:
+      - name: postgresql
+        type: sql
+        environment: production
+      - name: sqlite
+        type: sql
+        environment: development
+    
+    storage:
+      - name: aws-s3
+        type: object-storage
+        purpose: active-storage
+        environment: production
+    
+    frameworks:
+      - name: rails
+        version: "7.0.4"
+      - name: ruby
+        version: "3.1.2"
+    
+    key_gems:
+      - bcrypt       # Authentication
+      - puma         # Web server
+      - turbo-rails  # Hotwire Turbo
+      - stimulus-rails # Hotwire Stimulus
+      - bootstrap-sass # UI framework
+  
+  # Contact methods and escalation channels
+  contacts:
+    email: platform-team@example.com
+    slack:
+      channel: "#dashboard-service-alerts"
+      notifications_channel: "#platform-team"
+    
+    # On-call and escalation
+    pagerduty:
+      service_id: placeholder-service-id
+      escalation_policy: platform-team-escalation
+    
+    # Support hours
+    support:
+      hours: "24/7"
+      sla: "99.5%"
+      response_time: "< 1 hour for critical issues"
+  
+  # Service endpoints and health checks
+  endpoints:
+    production:
+      url: https://dashboard-service.example.com
+      health_check: https://dashboard-service.example.com/health
+    
+    staging:
+      url: https://staging-dashboard-service.example.com
+      health_check: https://staging-dashboard-service.example.com/health
+  
+  # Deployment and infrastructure
+  deployment:
+    platform: heroku
+    # or kubernetes, aws-ecs, etc.
+    
+    ci_cd:
+      - name: github-actions
+        enabled: true
+      - name: automated-testing
+        enabled: true
+    
+    monitoring:
+      - name: application-performance
+        tool: new-relic
+      - name: error-tracking
+        tool: sentry
+      - name: logging
+        tool: papertrail
+  
+  # Custom properties relevant to organizational standards
+  custom_properties:
+    cost_center: engineering
+    compliance_required: false
+    data_classification: internal
+    backup_retention_days: 30
+    
+    # Application-specific metadata
+    user_facing: true
+    public_api: false
+    authentication_method: session-based
+    
+    # Security properties
+    security_review_date: "2024-01-15"
+    penetration_test_date: "2024-01-10"
+    vulnerability_scanning: enabled
+    
+    # Business context
+    business_unit: platform
+    product_area: user-experience
+    revenue_impacting: false
+
+# Upstream services this service depends on
+upstream_dependencies:
+  - name: email-service
+    type: internal
+    purpose: user account activation and password resets
+  
+  - name: aws-s3
+    type: external
+    purpose: image storage for user avatars and micropost attachments
+
+# Downstream services that depend on this service
+downstream_dependencies:
+  - name: analytics-service
+    type: internal
+    purpose: user behavior analytics and reporting
+  
+  - name: notification-service
+    type: internal
+    purpose: real-time notifications for user interactions
+
+# Service level objectives (SLOs)
+slos:
+  availability:
+    target: 99.5
+    measurement_window: 30d
+  
+  latency:
+    p95: 500ms
+    p99: 1000ms
+    measurement_window: 7d
+  
+  error_rate:
+    target: 0.1
+    measurement_window: 24h
+
+# Runbook and operational procedures
+runbooks:
+  - name: Deployment Procedure
+    url: https://docs.example.com/runbooks/dashboard-service/deployment
+  
+  - name: Incident Response
+    url: https://docs.example.com/runbooks/dashboard-service/incident-response
+  
+  - name: Database Migration
+    url: https://docs.example.com/runbooks/dashboard-service/database-migration
+  
+  - name: Rollback Procedure
+    url: https://docs.example.com/runbooks/dashboard-service/rollback
+
+# Change management
+change_management:
+  approval_required: false
+  notification_channels:
+    - "#platform-team"
+    - "#engineering-all"
+  
+  deployment_windows:
+    - days: ["monday", "tuesday", "wednesday", "thursday"]
+      hours: "09:00-17:00 UTC"
+    - days: ["friday"]
+      hours: "09:00-14:00 UTC"
+      note: "Limited deployment window on Fridays"
+
+# Compliance and auditing
+compliance:
+  frameworks:
+    - SOC2
+    - GDPR
+  
+  audit_logging: enabled
+  data_retention_policy: "User data retained for 7 years post-account deletion"
+  privacy_policy: https://example.com/privacy

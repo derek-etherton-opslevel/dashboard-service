@@ -1,0 +1,39 @@
+# OpsLevel service configuration
+# Documentation: https://docs.opslevel.com/docs/opslevel-yml
+
+version: 1
+
+service:
+  name: dashboard-service
+  description: Dashboard service application built with Ruby on Rails
+  language: ruby
+  framework: rails
+  tier: tier_3
+  lifecycle: generally_available
+  
+  # Additional service metadata
+  product: dashboard
+  tags:
+    - rails
+    - ruby
+    - dashboard
+    - web-app
+
+# Repository information
+repo:
+  path: /
+  
+# Tools and integrations
+tools:
+  - category: other
+    displayName: Ruby on Rails
+    url: https://rubyonrails.org/
+    
+# Dependencies
+dependencies:
+  - name: PostgreSQL
+    type: datastore
+  - name: SQLite
+    type: datastore
+  - name: AWS S3
+    type: storage
